@@ -1,0 +1,33 @@
+# =====================================================================
+# Git Ignore Configuration - Hospital Management System (HMS)
+# =====================================================================
+
+# 1. Compiled Java Bytecode (Class files & build output)
+bin/
+*.class
+
+# 2. Python Automation & Generator Scripts (Internal build tools)
+generate_ppt.py
+generate_report_docx.py
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 3. Compressed Archives & Backups
+*.zip
+*.tar
+*.gz
+*.rar
+
+# 4. IDE, Editor & OS Specific Files
+.vscode/
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 5. Log & Crash Files
+*.log
