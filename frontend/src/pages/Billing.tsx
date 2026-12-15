@@ -112,7 +112,7 @@ export function Billing() {
                           </span>
                         </td>
                         <td className="px-4 py-3 text-sm text-gray-600">
-                          ${(
+                          ₹{(
                             (p.isAdmitted ? p.daysAdmitted * p.dailyRoomRate : 0) +
                             p.medicineCharges +
                             p.labCharges
@@ -176,7 +176,7 @@ export function Billing() {
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-600">Room Charges</span>
                       <span>
-                        ${selectedPatient.isAdmitted
+                        ₹{selectedPatient.isAdmitted
                           ? selectedPatient.daysAdmitted * selectedPatient.dailyRoomRate
                           : 0
                         }
@@ -184,16 +184,16 @@ export function Billing() {
                     </div>
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-600">Medicine Charges</span>
-                      <span>${selectedPatient.medicineCharges}</span>
+                      <span>₹{selectedPatient.medicineCharges}</span>
                     </div>
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-600">Lab Charges</span>
-                      <span>${selectedPatient.labCharges}</span>
+                      <span>₹{selectedPatient.labCharges}</span>
                     </div>
                     <div className="border-t border-gray-200 pt-2 mt-2 flex justify-between font-bold text-lg">
                       <span>Total Amount</span>
                       <span>
-                      ${(
+                      ₹{(
                         (selectedPatient.isAdmitted
                           ? selectedPatient.daysAdmitted * selectedPatient.dailyRoomRate
                           : 0) +

@@ -95,7 +95,7 @@ export function DoctorDetail() {
                   </div>
                   <div className="bg-gray-50 p-3 rounded-lg">
                     <p className="text-xs text-gray-500 uppercase">Consultation Fee</p>
-                    <p className="text-sm font-medium">${doctor.consultationFee}</p>
+                    <p className="text-sm font-medium">₹{doctor.consultationFee}</p>
                   </div>
                 </div>
                 <div className="mt-4">

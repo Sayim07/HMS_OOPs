@@ -133,21 +133,21 @@ export function PatientDetail() {
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-600">Room Charges</span>
                   <span>
-                    ${patient.isAdmitted ? patient.daysAdmitted * patient.dailyRoomRate : 0}
+                    ₹{patient.isAdmitted ? patient.daysAdmitted * patient.dailyRoomRate : 0}
                   </span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-600">Medicine Charges</span>
-                  <span>${patient.medicineCharges}</span>
+                  <span>₹{patient.medicineCharges}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-600">Lab Charges</span>
-                  <span>${patient.labCharges}</span>
+                  <span>₹{patient.labCharges}</span>
                 </div>
                 <div className="border-t border-gray-200 pt-3 mt-3 flex justify-between font-bold text-lg">
                   <span>Total Amount</span>
                   <span>
-                    ${(
+                    ₹{(
                       (patient.isAdmitted
                         ? patient.daysAdmitted * patient.dailyRoomRate
                         : 0) +

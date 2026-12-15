@@ -183,7 +183,7 @@ export function DoctorForm() {
               </div>
               <div className="space-y-2">
                 <label className="block text-sm font-medium text-gray-700">
-                  Consultation Fee ($)
+                  Consultation Fee (₹)
                 </label>
                 <input
                   type="number"

@@ -104,7 +104,7 @@ export function Doctors() {
                     <td className="px-4 py-3 text-sm text-gray-600">{d.specialization}</td>
                     <td className="px-4 py-3 text-sm text-gray-600">{d.department}</td>
                     <td className="px-4 py-3 text-sm text-gray-600">{d.experienceYears} yrs</td>
-                    <td className="px-4 py-3 text-sm text-gray-600">${d.consultationFee}</td>
+                    <td className="px-4 py-3 text-sm text-gray-600">₹{d.consultationFee}</td>
                     <td className="px-4 py-3 text-sm">
                       <Link
                         to={`/doctors/${d.id}`}

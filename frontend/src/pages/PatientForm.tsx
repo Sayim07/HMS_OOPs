@@ -240,7 +240,7 @@ export function PatientForm() {
                 </div>
                 <div className="space-y-2">
                   <label className="block text-sm font-medium text-gray-700">
-                    Daily Room Rate ($)
+                    Daily Room Rate (₹)
                   </label>
                   <input
                     type="number"
@@ -255,7 +255,7 @@ export function PatientForm() {
                 </div>
                 <div className="space-y-2">
                   <label className="block text-sm font-medium text-gray-700">
-                    Medicine Charges ($)
+                    Medicine Charges (₹)
                   </label>
                   <input
                     type="number"
@@ -270,7 +270,7 @@ export function PatientForm() {
                 </div>
                 <div className="space-y-2">
                   <label className="block text-sm font-medium text-gray-700">
-                    Lab Charges ($)
+                    Lab Charges (₹)
                   </label>
                   <input
                     type="number"
