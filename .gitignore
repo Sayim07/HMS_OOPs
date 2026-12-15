@@ -5,6 +5,12 @@
 # 1. Compiled Java Bytecode (Class files & build output)
 bin/
 *.class
+*.jar
+backend/target/
+
+# 2. Frontend Dependencies & Build Output
+frontend/node_modules/
+frontend/dist/
 
 # 2. Python Automation & Generator Scripts (Internal build tools)
 generate_ppt.py
