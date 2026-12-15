@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { patientApi, Patient } from '@/services/api';
+import { patientApi, doctorApi, Patient, Doctor } from '@/services/api';
 import { ChevronLeft, User, Phone, CreditCard } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { toast } from 'sonner';
@@ -10,6 +10,7 @@ export function PatientForm() {
   const { id } = useParams();
   const [isEdit, setIsEdit] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [form, setForm] = useState<Patient>({
     id: '',
     name: '',
@@ -17,7 +18,7 @@ export function PatientForm() {
     gender: 'Male',
     contactNumber: '',
     disease: '',
-    bloodGroup: '',
+    bloodGroup: 'A+',
     assignedDoctorId: '',
     roomType: 'General',
     daysAdmitted: 0,
@@ -31,9 +32,12 @@ export function PatientForm() {
   const bloodGroups = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
   const roomTypes = ['General', 'Deluxe', 'ICU', 'Outpatient'];
 
-  useEffectLoad();
+  useEffect(() => {
+    doctorApi
+      .getAll()
+      .then((res) => setDoctors(res.data || []))
+      .catch(() => setDoctors([]));
 
-  function useEffectLoad() {
     if (id && id !== 'new') {
       setIsEdit(true);
       patientApi
@@ -44,7 +48,7 @@ export function PatientForm() {
           navigate('/patients');
         });
     }
-  }
+  }, [id, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -182,16 +186,22 @@ export function PatientForm() {
               </div>
               <div className="space-y-2">
                 <label className="block text-sm font-medium text-gray-700">
-                  Assigned Doctor ID
+                  Assigned Doctor
                 </label>
-                <input
-                  type="text"
+                <select
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-medical-500 outline-none"
                   value={form.assignedDoctorId}
                   onChange={(e) =>
-                    setForm({ ...form, assignedDoctorId: e.target.value.toUpperCase() })
+                    setForm({ ...form, assignedDoctorId: e.target.value })
                   }
-                />
+                >
+                  <option value="">-- Select Doctor (Optional) --</option>
+                  {doctors.map((doc) => (
+                    <option key={doc.id} value={doc.id}>
+                      {doc.id} - Dr. {doc.name} ({doc.specialization})
+                    </option>
+                  ))}
+                </select>
               </div>
               <div className="space-y-2">
                 <label className="block text-sm font-medium text-gray-700">Room Type</label>

@@ -19,6 +19,7 @@ export function AppointmentDetail() {
   }, [id, navigate]);
 
   const loadData = async () => {
+    if (!id) return;
     try {
       const res = await appointmentApi.getById(id);
       setAppointment(res.data as Appointment);

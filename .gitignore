@@ -35,5 +35,8 @@ __pycache__/
 Thumbs.db
 desktop.ini
 
-# 5. Log & Crash Files
+# 5. Log, Database & Crash Files
 *.log
+*.mv.db
+*.trace.db
+backend/data/
