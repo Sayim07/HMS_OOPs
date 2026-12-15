@@ -68,7 +68,7 @@ public class Patient {
      * Room charges only apply if the patient is admitted.
      */
     public double calculateTotalBill() {
-        double roomTotal = isAdmitted ? (daysAdmitted * dailyRoomRate) : 0.0;
+        double roomTotal = admitted ? (daysAdmitted * dailyRoomRate) : 0.0;
         return roomTotal + medicineCharges + labCharges;
     }
 }
